@@ -14,9 +14,9 @@ summa = (arr) ->
 		res += item
 	res
 
-elo_formula = (gap) -> 0.5 * (1 + erf(gap / 400.0))
+# elo_formula = (gap) -> 0.5 * (1 + erf(gap / 400.0))
 
-expected_horner = (ratings, rating) -> summa(elo_formula(rating - r) for r in ratings)
+# expected_horner = (ratings, rating) -> summa(elo_formula(rating - r) for r in ratings)
 expected_score = (ratings, own_rating) -> summa (1 / (1 + 10**((rating - own_rating) / 400)) for rating in ratings)
 
 # erf = (x) -> # Horner's method, ger 5-6 korrekta decimaler
@@ -73,7 +73,7 @@ calculate = ->
 	# document.getElementById("NORMDIST").innerText = performance(pp, elos, expected_horner).toFixed 0
 	# document.getElementById("LOGISTIC").innerText = performance(pp, elos, expected_score).toFixed 0
 
-	document.getElementById("NORMDIST").innerText = expected_horner(elos,elo).toFixed 3
+	# document.getElementById("NORMDIST").innerText = expected_horner(elos,elo).toFixed 3
 	document.getElementById("LOGISTIC").innerText = expected_score(elos,elo).toFixed 3
 
 	# document.getElementById("FIDE").innerText     = perf_fide(elos, pp, average).toFixed 0
